@@ -1,0 +1,62 @@
+name: Mazda OBD iOS IPA (Mac nelkul)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipa:
+    name: Unsigned IPA build
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Kod letoltese
+        uses: actions/checkout@v4
+
+      - name: Xcode verzio
+        run: xcodebuild -version
+
+      - name: XcodeGen telepitese es projekt generalasa
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -list -project MazdaOBD.xcodeproj
+
+      - name: iPhone build alairas nelkul
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project MazdaOBD.xcodeproj \
+            -scheme MazdaOBD \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: IPA csomagolasa
+        run: |
+          set -euo pipefail
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/MazdaOBD.app"
+          test -d "$APP_PATH"
+          rm -rf build/Payload MazdaOBD-unsigned.ipa
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/
+          (cd build && zip -qry ../MazdaOBD-unsigned.ipa Payload)
+          ls -lh MazdaOBD-unsigned.ipa
+          unzip -l MazdaOBD-unsigned.ipa | head -n 30
+
+      - name: IPA feltoltese letoltheto fajlkent
+        uses: actions/upload-artifact@v4
+        with:
+          name: MazdaOBD-unsigned-ipa
+          path: MazdaOBD-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
