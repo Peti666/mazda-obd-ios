@@ -253,7 +253,7 @@ struct MaintenanceView: View {
                             if let v = Int(kmText.filter(\.isNumber)), v > 0 { store.currentKm = v }
                         }.font(.headline)
                     }
-                    Text("Most: \(Date().formatted(date: .abbreviated, time: .omitted))\(store.currentKm > 0 ? " · \(store.currentKm) km" : "")").font(.subheadline).foregroundStyle(.secondary) }
+                    Text("Most: \(Date().formatted(date: .abbreviated, time: .omitted))\(store.currentKm > 0 ? " · \(store.currentKm) km" : "")").font(.subheadline).foregroundStyle(.secondary)
                 }
                 if !store.upcoming.isEmpty {
                     Section("Közeledő cserék — legközelebbi elöl") {
@@ -269,8 +269,10 @@ struct MaintenanceView: View {
             }
             .navigationTitle("Karbantartás")
             .toolbar {
-                Button { showAdd = true } label: { Label("Új bejegyzés", systemImage: "plus.circle.fill") }
-                    .font(.headline)
+                ToolbarItem(placement: .primaryAction) {
+                    Button { showAdd = true } label: { Label("Új bejegyzés", systemImage: "plus.circle.fill") }
+                        .font(.headline)
+                }
             }
             .sheet(isPresented: $showAdd) { MaintenanceAddView(store: store) }
             .onAppear { if store.currentKm > 0 { kmText = String(store.currentKm) } }
@@ -384,7 +386,11 @@ struct MaintenanceAddView: View {
                 }.font(.headline).frame(maxWidth: .infinity, minHeight: 52)
             }
             .navigationTitle("Új karbantartás")
-            .toolbar { Button("Mégse") { dismiss() } }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Mégse") { dismiss() }
+                }
+            }
             .onAppear { if store.currentKm > 0 { kmText = String(store.currentKm) } }
             .onChange(of: planned) { _, isPlanned in if isPlanned { kmText = "" } }
         }
