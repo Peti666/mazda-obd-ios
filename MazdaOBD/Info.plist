@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDisplayName</key><string>Mazda OBD</string>
+<key>NSBluetoothAlwaysUsageDescription</key><string>Az app a KONNWEI OBD adapterhez csatlakozik Bluetooth-on az autó adatainak olvasásához.</string>
+<key>NSBluetoothPeripheralUsageDescription</key><string>Az app a KONNWEI OBD adapterhez csatlakozik Bluetooth-on.</string>
+<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+</dict></plist>
