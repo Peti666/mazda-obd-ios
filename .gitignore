@@ -1,0 +1,6 @@
+build/
+DerivedData/
+*.ipa
+*.xcarchive
+MazdaOBD.xcodeproj/
+.DS_Store
